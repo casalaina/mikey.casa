@@ -25,7 +25,7 @@
     ns: "<img src='img/ns.jpg' /><p class='caption'>You can click to see my favorite video we did, but we've also got 4 full length LPs to check out where ever streaming is streamed.</p>",
     tfi: "<img src='img/tfi.jpg' /><p class='caption'>200 year old institution with a giant marble Ben Franklin greeting you on the way in. I got to perform on stage, blowing up stuff and high fiving kids.</p>",
     meevee: "<img src='img/meevee.jpg' /><p class='caption'>A retro-inspired rotary dial for kids' TV. A few curated channels, and shows that actually end, so kids walk away happy. Building it with Diana, my co-founder and fellow WeTransfer alum.</p>",
-    more: "<p>Fine, go ahead and click to see what we’re up to.</p>",
+    more: "<p>Fine, go ahead and click to see a little intro video.</p>",
     point: "<p>This is a “point” pun. Because of all the pointing fingers. Sorry.</p>",
     email: "<p>I legit love getting email. Seriously, send me something, don't be shy!</p>",
   };
@@ -123,8 +123,8 @@
         </p>
         <p style="break-before: column;">
           These days I'm building
-          <HoverLink tag="a" href="https://meevee.com?utm_source=mikey.casa" linkName="Check out the Meevee Dial" target="_blank" colorClass="yellow" dataPopoverKey="meevee" onactivate={handleActivate} onhover={handleHover}>Meevee</HoverLink>, a new twist on kids' TV that brings back what we loved about the 90s. There's
-          <HoverLink tag="a" href="https://meevee.com?utm_source=mikey.casa" linkName="See what Meevee is up to" target="_blank" colorClass="red" dataPopoverKey="more" onactivate={handleActivate} onhover={handleHover}>more</HoverLink> where that came from.
+          <HoverLink tag="a" href="https://meevee.com?utm_source=mikey.casa" linkName="Check out the Meevee Dial" target="_blank" colorClass="yellow" dataPopoverKey="meevee" onactivate={handleActivate} onhover={handleHover}>Meevee</HoverLink>, a new twist on kids' TV that brings back what we loved about the 90s. Curious? There's
+          <HoverLink tag="a" href="https://meevee.com/video?utm_source=mikey.casa" linkName="Watch the video" target="_blank" colorClass="red" dataPopoverKey="more" onactivate={handleActivate} onhover={handleHover}>more</HoverLink> in this little video.
         </p>
         <p>
           Not sure what else to say at this
