@@ -1,49 +1,21 @@
 <script>
-  import { afterUpdate } from "svelte";
   import { fade } from "svelte/transition";
   import { popoverState } from "~/lib/stores.js";
 
-  let popoverElement;
-  let popoverHeight = 0;
-  let popoverWidth = 0;
-  let adjustedX = 0;
-  let adjustedY = 0;
+  let popoverElement = $state();
+  let adjustedX = $state(0);
+  let adjustedY = $state(0);
 
-  // Recalculate popover dimensions and adjust position after updates
-  afterUpdate(() => {
-    if (popoverElement) {
-      popoverHeight = popoverElement.offsetHeight || 0;
-      popoverWidth = popoverElement.offsetWidth || 0;
-      clampPosition(); // Adjust position if needed after every update
-    }
+  // Keep the popover inside the viewport. $effect runs after the DOM updates,
+  // so the measured size already reflects the current content.
+  $effect(() => {
+    const { x, y, content } = $popoverState;
+    if (!popoverElement || !content) return;
+    const width = popoverElement.offsetWidth || 0;
+    const height = popoverElement.offsetHeight || 0;
+    adjustedX = window.innerWidth - x < width ? Math.max(20, window.innerWidth - width - 20) : x;
+    adjustedY = window.innerHeight - y < height ? Math.max(20, window.innerHeight - height - 20) : y;
   });
-
-  // Clamp the popover position to ensure it stays inside the viewport
-  function clampPosition() {
-    const x = $popoverState.x;
-    const y = $popoverState.y;
-    const distanceToRight = window.innerWidth - x;
-    const distanceToBottom = window.innerHeight - y;
-
-    // Clamp x position to ensure the popover does not overflow on the right
-    if (distanceToRight < popoverWidth) {
-      adjustedX = Math.max(20, window.innerWidth - popoverWidth - 20);
-    } else {
-      adjustedX = x;
-    }
-
-    // Clamp y position to ensure the popover does not overflow on the bottom
-    if (distanceToBottom < popoverHeight) {
-      adjustedY = Math.max(20, window.innerHeight - popoverHeight - 20);
-    } else {
-      adjustedY = y;
-    }
-  }
-
-  // Update position whenever popoverState changes
-  $: if ($popoverState.visible) {
-    clampPosition();
-  }
 </script>
 
 <!-- Popover element with dynamic positioning -->

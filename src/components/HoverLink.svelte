@@ -1,23 +1,40 @@
 <script>
-  import { createEventDispatcher, onMount, onDestroy } from "svelte";
+  import { onMount } from "svelte";
   import { popoverState, isMobile, isKeyboardUser } from "~/lib/stores.js";
 
-  export let href = "";
-  export let target = "_self";
-  export let colorClass = "";
-  export let dataPopoverKey = "";
-  export let linkName = "";
-  export let tag = "span";
+  /**
+   * @typedef {Object} Props
+   * @property {string} [href]
+   * @property {string} [target]
+   * @property {string} [colorClass]
+   * @property {string} [dataPopoverKey]
+   * @property {string} [linkName]
+   * @property {string} [tag]
+   * @property {(detail: object) => void} [onactivate]
+   * @property {(detail: object) => void} [onhover]
+   * @property {import('svelte').Snippet} [children]
+   */
 
-  const dispatch = createEventDispatcher();
+  /** @type {Props} */
+  let {
+    href = "",
+    target = "_self",
+    colorClass = "",
+    dataPopoverKey = "",
+    linkName = "",
+    tag = "span",
+    onactivate,
+    onhover,
+    children
+  } = $props();
 
   function handleClick(event) {
     if ($isMobile) {
       event.preventDefault(); // Prevent default for mobile touch events
-      dispatch("activate", { event, key: dataPopoverKey, href, linkName, colorClass });
+      onactivate?.({ event, key: dataPopoverKey, href, linkName, colorClass });
     } else if (tag === "a" && href) {
       popoverState.update((state) => ({ ...state, visible: false }));
-      dispatch("activate", { event, key: dataPopoverKey, href, linkName, colorClass });
+      onactivate?.({ event, key: dataPopoverKey, href, linkName, colorClass });
     }
     // Do nothing for non-anchor tags on desktop
   }
@@ -35,25 +52,25 @@
           linkName,
         }));
       }
-      dispatch("activate", { event, key: dataPopoverKey, href, linkName, colorClass });
+      onactivate?.({ event, key: dataPopoverKey, href, linkName, colorClass });
     }
   }
 
   function handleMouseEnter(event) {
     if (!$isMobile) {
-      dispatch("hover", { event, type: "mouseenter", key: dataPopoverKey, href, linkName, colorClass });
+      onhover?.({ event, type: "mouseenter", key: dataPopoverKey, href, linkName, colorClass });
     }
   }
 
   function handleMouseLeave(event) {
     if (!$isMobile) {
-      dispatch("hover", { event, type: "mouseleave", key: dataPopoverKey, href, linkName, colorClass });
+      onhover?.({ event, type: "mouseleave", key: dataPopoverKey, href, linkName, colorClass });
     }
   }
 
   function handleMouseMove(event) {
     if (!$isMobile) {
-      dispatch("hover", { event, type: "mousemove", key: dataPopoverKey, href, linkName, colorClass });
+      onhover?.({ event, type: "mousemove", key: dataPopoverKey, href, linkName, colorClass });
     }
   }
 
@@ -65,16 +82,13 @@
 
   onMount(() => {
     document.addEventListener("visibilitychange", handleVisibilityChange);
-  });
-
-  onDestroy(() => {
-    document.removeEventListener("visibilitychange", handleVisibilityChange);
+    return () => document.removeEventListener("visibilitychange", handleVisibilityChange);
   });
 </script>
 
-<svelte:element this={tag} class="hover {colorClass}" href={tag === "a" ? href : undefined} target={tag === "a" ? target : undefined} data-popover-key={dataPopoverKey} tabindex={tag === "a" ? undefined : "0"} on:click={handleClick} on:keydown={handleKeyDown} on:mouseenter={handleMouseEnter} on:mouseleave={handleMouseLeave} on:mousemove={handleMouseMove} role={tag === "a" ? undefined : "button"}>
+<svelte:element this={tag} class="hover {colorClass}" href={tag === "a" ? href : undefined} target={tag === "a" ? target : undefined} data-popover-key={dataPopoverKey} tabindex={tag === "a" ? undefined : "0"} onclick={handleClick} onkeydown={handleKeyDown} onmouseenter={handleMouseEnter} onmouseleave={handleMouseLeave} onmousemove={handleMouseMove} role={tag === "a" ? undefined : "button"}>
   <span class="inner">
-    <slot />
+    {@render children?.()}
   </span>
 </svelte:element>
 

@@ -25,7 +25,7 @@ npm run build
 
 ## Deployed
 
-Via [Netlify](https://www.netlify.com/)
+Via [Vercel](https://vercel.com/)
 
 [![CC BY 4.0][cc-by-shield]][cc-by]
 

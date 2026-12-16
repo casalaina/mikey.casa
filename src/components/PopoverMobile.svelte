@@ -3,7 +3,7 @@
   import { onMount } from "svelte";
   import { popoverState, isKeyboardUser } from "~/lib/stores.js";
 
-  let buttonRef;
+  let buttonRef = $state();
 
   onMount(() => {
     // Focus the 'See More' button if keyboard user
@@ -25,14 +25,14 @@
 </script>
 
 <div transition:fade>
-  <div class="overlay" on:click={closePopover} aria-hidden="true"></div>
+  <div class="overlay" onclick={closePopover} aria-hidden="true"></div>
   <div class="popover popoverMobile {$popoverState.colorClass}" role="dialog">
-    <button class="close-button" on:click={closePopover}>×</button>
+    <button class="close-button" onclick={closePopover}>×</button>
     <div class="popover-content">
       {@html $popoverState.content}
     </div>
     {#if $popoverState.link && $popoverState.linkName}
-      <button class="see-more-button" tabindex="0" on:click={handleButtonClick} bind:this={buttonRef}>
+      <button class="see-more-button" tabindex="0" onclick={handleButtonClick} bind:this={buttonRef}>
         {$popoverState.linkName}
       </button>
     {/if}

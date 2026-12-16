@@ -1,7 +1,7 @@
 @use "sass:color";
 @use "~/styles/vars" as *;
 
-@import "~/styles/reset.scss";
+@use "~/styles/reset";
 
 @font-face {
   font-family: "ApfelGrotezk";

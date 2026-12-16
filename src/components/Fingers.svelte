@@ -2,29 +2,36 @@
   import { onMount } from "svelte";
   import FingersToggle from "~/components/FingersToggle.svelte";
   import { fingersVisible } from "~/lib/stores.js";
+  /**
+   * @typedef {Object} Props
+   * @property {import('svelte').Snippet} [children]
+   */
+
+  /** @type {Props} */
+  let { children } = $props();
 
   // finger variables
   let lines = [];
-  let requestId = null;
-  let fingerWrap;
+  let requestId = $state(null);
+  let fingerWrap = $state();
 
   // content variables
-  let light;
-  let vw;
-  let vh;
+  let light = $state();
+  let vw = $state();
+  let vh = $state();
 
   // states
   let ready = false;
 
   // set global functions
-  let mouseMove;
-  let touchMove;
-  let makeFingers;
-  let update;
+  let mouseMove = $state();
+  let touchMove = $state();
+  let makeFingers = $state();
+  let update = $state();
 
   const emojis = ["👉🏻", "👉🏼", "👉🏽", "👉🏾", "👉🏿"];
 
-  let lastInteractionTime = 0;
+  let lastInteractionTime = $state(0);
   const INTERACTION_TIMEOUT = 1000; // 1 second
 
   function getFocusedElementPosition() {
@@ -183,10 +190,10 @@
 </script>
 
 <svelte:window
-  on:resize={makeFingers}
-  on:mousemove={mouseMove}
-  on:touchmove={touchMove}
-  on:focusin={() => {
+  onresize={makeFingers}
+  onmousemove={mouseMove}
+  ontouchmove={touchMove}
+  onfocusin={() => {
     lastInteractionTime = 0;
     if (!requestId) {
       requestId = requestAnimationFrame(update);
@@ -194,14 +201,14 @@
   }}
   bind:innerWidth={vw}
   bind:innerHeight={vh} />
-<div id="outer" on:mousemove={mouseMove} on:touchmove={touchMove} class={$fingersVisible ? "" : "hideFingers"} aria-hidden="true">
+<div id="outer" onmousemove={mouseMove} ontouchmove={touchMove} class={$fingersVisible ? "" : "hideFingers"} aria-hidden="true">
   <div id="inner">
     <FingersToggle />
 
-    <div id="light" bind:this={light} />
-    <slot />
+    <div id="light" bind:this={light}></div>
+    {@render children?.()}
 
-    <div id="fingerWrap" bind:this={fingerWrap} aria-label="An emoji-based interactive where finger pointing emojis follow the cursor" />
+    <div id="fingerWrap" bind:this={fingerWrap} aria-label="An emoji-based interactive where finger pointing emojis follow the cursor"></div>
   </div>
 </div>
 

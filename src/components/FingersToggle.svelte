@@ -7,7 +7,7 @@
   }
 </script>
 
-<button class="toggleFingers" class:active={$fingersVisible} on:click={toggleFingers} aria-label={$fingersVisible ? "Hide the fingers, show the content" : "Show the fingers, hide the content"} aria-pressed={$fingersVisible}>
+<button class="toggleFingers" class:active={$fingersVisible} onclick={toggleFingers} aria-label={$fingersVisible ? "Hide the fingers, show the content" : "Show the fingers, hide the content"} aria-pressed={$fingersVisible}>
   <div class="switch">
     <div class="icon">
       <div class:visible={$fingersVisible}>💡</div>

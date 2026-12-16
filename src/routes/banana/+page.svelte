@@ -1,11 +1,11 @@
 <script>
   import { onMount } from "svelte";
 
-  let pupil;
-  let pupil2;
+  let pupil = $state();
+  let pupil2 = $state();
   let newLeft;
   let newTop;
-  let handleMousemove;
+  let handleMousemove = $state();
 
   onMount(() => {
     handleMousemove = (e) => {
@@ -17,11 +17,11 @@
   });
 </script>
 
-<div id="wrapper" on:mousemove={handleMousemove} role="main">
-  <div id="bg" />
+<div id="wrapper" onmousemove={handleMousemove} role="main">
+  <div id="bg"></div>
   <div id="pinboard">
-    <div class="eye" id="eye1"><div class="pupil" bind:this={pupil} /></div>
-    <div class="eye" id="eye2"><div class="pupil" bind:this={pupil2} /></div>
+    <div class="eye" id="eye1"><div class="pupil" bind:this={pupil}></div></div>
+    <div class="eye" id="eye2"><div class="pupil" bind:this={pupil2}></div></div>
   </div>
 </div>
 
@@ -33,7 +33,7 @@
   $imgW: 4000; // enter the natural width in px of background image
   $imgH: 2250; // enter the natural height in px of background image
 
-  :globa(html),
+  :global(html),
   :global(body),
   #wrapper {
     width: $wrapW;
